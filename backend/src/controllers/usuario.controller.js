@@ -21,6 +21,10 @@ export async function criar(req, res) {
         return res.status(400).json({ erro: "Campos obrigatórios" });
     }
 
+    if (nome.length > 120 || email.length > 160) {
+        return res.status(400).json({ erro: "Nome ou e-mail excede o tamanho máximo" });
+    }
+
     if (await repo.buscarPorEmail(email)) {
         return res.status(409).json({ erro: "E-mail já cadastrado" });
     }
