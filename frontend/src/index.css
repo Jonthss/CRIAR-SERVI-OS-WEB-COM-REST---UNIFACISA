@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: #f4f7fb;
+  color: #101828;
+  min-height: 100vh;
+}
+
+.tela-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card-auth {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+  width: 100%;
+  max-width: 820px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+}
+
+.card-cadastro {
+  max-width: 720px;
+  display: block;
+  padding: 36px;
+}
+
+.painel-marca {
+  background: #0f2c59;
+  color: #ffffff;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.painel-marca h2 {
+  font-size: 1.75rem;
+  margin-bottom: 12px;
+}
+
+.painel-marca p {
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.form-box {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 680px) {
+  .card-auth {
+    grid-template-columns: 1fr;
+  }
+  .painel-marca {
+    display: none;
+  }
+  .grid-campos {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.input {
+  padding: 12px 14px;
+  border: 2px solid #c9d5ec;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: #1d4ed8;
+}
+
+.input-erro {
+  border-color: #d92d20;
+  background: #fdf0ee;
+}
+
+.msg-erro {
+  color: #d92d20;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.msg-erro::before {
+  content: "⚠ ";
+}
+
+.alerta-erro {
+  background: #fdf0ee;
+  border: 1px solid #d92d20;
+  color: #b42318;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.alerta-sucesso {
+  background: #ecfdf3;
+  border: 1px solid #12b76a;
+  color: #027a48;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-primario {
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: #1d4ed8;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primario:disabled {
+  background: #98a2b3;
+  cursor: not-allowed;
+}
+
+.link-rodape {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #475467;
+}
+
+.link-rodape a {
+  color: #1d4ed8;
+  font-weight: 600;
+  text-decoration: none;
+}
