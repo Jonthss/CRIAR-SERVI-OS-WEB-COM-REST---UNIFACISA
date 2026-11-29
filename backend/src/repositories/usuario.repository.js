@@ -1,51 +1,72 @@
+import pool from "../database/connection.js";
 import Usuario from "../models/usuario.model.js";
-
-const tabela = [];
-let proximoId = 1;
 
 export default {
     async listar() {
-        return tabela;
+        const [rows] = await pool.execute("SELECT * FROM usuarios");
+        return rows.map(Usuario.fromRow);
     },
 
     async buscarPorId(id) {
-        return tabela.find((u) => u.id === id) ?? null;
+        const [rows] = await pool.execute(
+        "SELECT * FROM usuarios WHERE id = ?",
+        [id]
+        );
+        return rows[0] ? Usuario.fromRow(rows[0]) : null;
     },
 
     async buscarPorEmail(email) {
-        return tabela.find((u) => u.email === email) ?? null;
+        const [rows] = await pool.execute(
+        "SELECT * FROM usuarios WHERE email = ?",
+        [email]
+        );
+        return rows[0] ? Usuario.fromRow(rows[0]) : null;
     },
 
     async criar({ nome, email, senhaHash, cpf }) {
-        const u = new Usuario({
-        id: proximoId++,
-        nome,
-        email,
-        senhaHash,
-        cpf,
-        criadoEm: new Date(),
-        });
-        tabela.push(u);
-        return u;
+        const [r] = await pool.execute(
+        `INSERT INTO usuarios (nome, email, senha_hash, cpf)
+        VALUES (?, ?, ?, ?)`,
+        [nome, email, senhaHash, cpf]
+        );
+        return this.buscarPorId(r.insertId);
     },
 
     async atualizar(id, dados) {
-        const usuario = await this.buscarPorId(id);
-        if (!usuario) return null;
+        const campos = [];
+        const valores = [];
 
-        if (dados.nome !== undefined) usuario.nome = dados.nome;
-        if (dados.email !== undefined) usuario.email = dados.email;
-        if (dados.senhaHash !== undefined) usuario.senhaHash = dados.senhaHash;
-        if (dados.cpf !== undefined) usuario.cpf = dados.cpf;
+        if (dados.nome !== undefined) {
+        campos.push("nome = ?");
+        valores.push(dados.nome);
+        }
+        if (dados.email !== undefined) {
+        campos.push("email = ?");
+        valores.push(dados.email);
+        }
+        if (dados.senhaHash !== undefined) {
+        campos.push("senha_hash = ?");
+        valores.push(dados.senhaHash);
+        }
+        if (dados.cpf !== undefined) {
+        campos.push("cpf = ?");
+        valores.push(dados.cpf);
+        }
 
-        return usuario;
+        if (campos.length === 0) return this.buscarPorId(id);
+
+        valores.push(id);
+        const [r] = await pool.execute(
+        `UPDATE usuarios SET ${campos.join(", ")} WHERE id = ?`,
+        valores
+        );
+
+        if (r.affectedRows === 0) return null;
+        return this.buscarPorId(id);
     },
 
     async remover(id) {
-        const index = tabela.findIndex((u) => u.id === id);
-        if (index === -1) return false;
-
-        tabela.splice(index, 1);
-        return true;
+        const [r] = await pool.execute("DELETE FROM usuarios WHERE id = ?", [id]);
+        return r.affectedRows > 0;
     },
 };

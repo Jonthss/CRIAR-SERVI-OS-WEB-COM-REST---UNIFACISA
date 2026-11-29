@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import pool from "./src/database/connection.js";
 import usuarioRoutes from "./src/routes/usuario.routes.js";
 import authRoutes from "./src/routes/auth.routes.js";
 
@@ -9,7 +10,6 @@ const PORT = process.env.PORT ?? 3000;
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
-// Rotas de teste do Módulo 03
 app.get("/aluno", (req, res) => {
     res.status(200).json({
         nome: "Jonathas Oliveira",
@@ -33,6 +33,9 @@ app.use((err, req, res, next) => {
     console.error(err);
     return res.status(500).json({ erro: "Erro interno do servidor" });
 });
+
+await pool.query("SELECT 1");
+console.log("Conectado ao MySQL com sucesso!");
 
 app.listen(PORT, () => {
     console.log(`Servidor rodando em http://localhost:${PORT}`);
