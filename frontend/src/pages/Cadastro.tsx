@@ -8,7 +8,7 @@ import {
     validarNome,
     validarSenhaForte,
 } from "../utils/validacoes";
-import { cadastrarMock } from "../services/mock";
+import { cadastrar } from "../services/api";
 
 type Campo = "nome" | "email" | "senha" | "cpf";
 
@@ -68,7 +68,7 @@ const regras: Record<Campo, (v: string) => string> = {
 
         setEnviando(true);
         try {
-        await cadastrarMock(form);
+        await cadastrar(form);
         navigate("/login", {
             state: { msg: "Cadastro realizado com sucesso! Faça seu login." },
         });

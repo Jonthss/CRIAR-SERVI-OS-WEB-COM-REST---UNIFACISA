@@ -2,7 +2,7 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { CampoTexto } from "../components/CampoTexto";
 import { validarEmail, validarSenha } from "../utils/validacoes";
-import { loginMock } from "../services/mock";
+import { login } from "../services/api";
 
 type Erros = { email?: string; senha?: string };
 
@@ -55,7 +55,8 @@ export default function Login() {
 
         setEnviando(true);
         try {
-        await loginMock(email, senha);
+        const { token } = await login(email, senha);
+        localStorage.setItem("token", token);
         navigate("/usuarios");
         } catch (err) {
         setErroGeral((err as Error).message);
